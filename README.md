@@ -6,6 +6,8 @@ One HTML file. No account, no upload, no Frame.io, no monthly fee.
 
 **[Try the live demo](https://krisnaaroraa-cpu.github.io/cutroom/)** (a 10 second clip with three sample notes already in it)
 
+![cutroom: a video on the left, notes stamped to frames on the right](assets/screenshot.png)
+
 ```bash
 cutroom cut_v3.mp4
 # -> review.html, sitting next to your video
