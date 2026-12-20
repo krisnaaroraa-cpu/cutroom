@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutroom"
+version = "1.0.0"
+description = "Turn a video into a frame-accurate review page your client can use. One HTML file, no account, no upload."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Raaghav Arora" }]
+keywords = ["video", "review", "feedback", "timecode", "frame-accurate", "client", "editing"]
+
+[project.scripts]
+cutroom = "cutroom:main"
+
+[tool.setuptools]
+py-modules = ["cutroom"]

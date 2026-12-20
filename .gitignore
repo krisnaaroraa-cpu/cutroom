@@ -1,0 +1,5 @@
+*.mp4
+!docs/demo.mp4
+__pycache__/
+*.egg-info/
+review.html
