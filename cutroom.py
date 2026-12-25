@@ -18,8 +18,10 @@ import os
 import shutil
 import subprocess
 import sys
+from html import escape as escape_html
+from urllib.parse import quote
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en">
@@ -145,7 +147,7 @@ function load() {
   } catch (e) {}
   return SEED.slice();
 }
-function save() { localStorage.setItem(KEY, JSON.stringify(notes)); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) {} }
 function render() {
   notes.sort((a, b) => a.t - b.t);
   listEl.innerHTML = '';
@@ -180,10 +182,10 @@ function csv() {
   notes.forEach(n => rows.push([timecode(n.t), n.t.toFixed(3), '"' + n.text.replace(/"/g, '""') + '"']));
   return rows.map(r => r.join(',')).join('\n');
 }
-document.getElementById('add').onclick = () => { textEl.focus(); };
+document.getElementById('add').onclick = () => { v.pause(); textEl.focus(); };
 document.getElementById('save').onclick = addNote;
 document.getElementById('export').onclick = () => {
-  const blob = new Blob([csv()], { type: 'text/csv' });
+  const blob = new Blob(['\ufeff' + csv()], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'notes.csv';
@@ -208,7 +210,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - step); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); v.currentTime = v.currentTime + step; }
-  else if (e.key.toLowerCase() === 'n') { e.preventDefault(); textEl.focus(); }
+  else if (e.key.toLowerCase() === 'n') { e.preventDefault(); v.pause(); textEl.focus(); }
 });
 render();
 </script>
@@ -262,11 +264,11 @@ def main(argv=None):
     key = "cutroom:" + os.path.basename(args.video)
 
     html = (TEMPLATE
-            .replace("__TITLE__", title.replace("<", "&lt;"))
+            .replace("__TITLE__", escape_html(title))
             .replace("__FPS__", json.dumps(fps))
             .replace("__KEY__", json.dumps(key))
             .replace("__SEED__", json.dumps(seed))
-            .replace("__VIDEO__", video_ref.replace('"', "%22")))
+            .replace("__VIDEO__", quote(video_ref, safe="/")))
 
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(html)
