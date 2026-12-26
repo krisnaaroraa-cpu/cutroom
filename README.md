@@ -6,7 +6,7 @@ One HTML file. No account, no upload, no Frame.io, no monthly fee.
 
 **[Try the live demo](https://krisnaaroraa-cpu.github.io/cutroom/)** (a 10 second clip with three sample notes already in it)
 
-![cutroom: a video on the left, notes stamped to frames on the right](assets/screenshot.png)
+![cutroom in use: the video plays, a timecode is clicked, a note is added](assets/demo.gif)
 
 ```bash
 cutroom cut_v3.mp4
@@ -29,6 +29,8 @@ Sending a cut usually means uploading a client's footage to someone else's serve
 - **Frame stepping** - arrow keys step one frame, shift+arrow one second
 - **Works offline** - `file://` in any browser, no server, no build step
 - **Ship it with notes** - `--seed notes.json` preloads your own notes so the first review round is already in the page
+
+![cutroom: a video on the left, notes stamped to frames on the right](assets/screenshot.png)
 
 ## Install
 
