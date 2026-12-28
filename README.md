@@ -1,17 +1,17 @@
 # cutroom
 
+![a clip on its own, then the same clip as a review page with a note stamped to a frame](assets/before-after.gif)
+
 **Turn any video into a frame-accurate review page your client can actually use.**
 
 One HTML file. No account, no upload, no Frame.io, no monthly fee.
-
-**[Try the live demo](https://krisnaaroraa-cpu.github.io/cutroom/)** (a 10 second clip with three sample notes already in it)
-
-![cutroom in use: the video plays, a timecode is clicked, a note is added](assets/demo.gif)
 
 ```bash
 cutroom cut_v3.mp4
 # -> review.html, sitting next to your video
 ```
+
+[Try the live demo](https://krisnaaroraa-cpu.github.io/cutroom/) - a 10 second clip with three sample notes already in it.
 
 Send the page and the video to your client. They open the file, scrub, type notes stamped to the exact frame, and send you the CSV back.
 
@@ -73,6 +73,35 @@ cutroom cut_v3.mp4 --seed my-notes.json
 ```
 
 Then put `review.html` and the video in the same folder, zip them, and send it.
+
+## A worked example, start to finish
+
+The repo ships a 10 second clip and three seed notes, so this runs as written.
+
+```bash
+git clone https://github.com/krisnaaroraa-cpu/cutroom.git
+cd cutroom
+python3 cutroom.py docs/demo.mp4 -o review.html --title "Big Buck Bunny - cut v3" --seed seed.json
+# /home/you/cutroom/review.html
+```
+
+Open `review.html`. The clip plays on the left, and the three seeded notes sit on the right at 00:00:01:12, 00:00:04:06 and 00:00:07:24. Scrub to 00:00:02:12, add a note, and the list gains:
+
+```
+00:00:02:12   Trim the logo beat, it drags
+```
+
+Press Export CSV and this is the file that lands in the downloads folder:
+
+```csv
+timecode,seconds,note
+00:00:01:12,1.400,"Hold this opening 6 frames longer - it cuts before the title lands."
+00:00:02:12,2.400,"Trim the logo beat, it drags"
+00:00:04:06,4.200,"Music dips here. Lift the bed 2 dB under the VO."
+00:00:07:24,7.800,"Can we end on the wide instead of the close? Everything else is approved."
+```
+
+That is the whole round trip: a video file in, one HTML page out, a CSV of frame-stamped notes back.
 
 ## Keys
 
